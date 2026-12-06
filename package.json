@@ -1,0 +1,182 @@
+{
+  "name": "ghosttrace",
+  "displayName": "Ghosttrace",
+  "description": "A friendly ghost that traces your JavaScript/TypeScript functions: step through calls, variables, Maps and Sets, with the current line lit up in your editor.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "tracer",
+    "function tracer",
+    "visualizer",
+    "algorithm",
+    "debugger",
+    "call stack",
+    "recursion",
+    "leetcode",
+    "step through"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ghosttrace.trace",
+        "title": "Trace Function (Selection or File)",
+        "category": "Ghosttrace"
+      },
+      {
+        "command": "ghosttrace.runToCursor",
+        "title": "Run Trace to Cursor Line",
+        "category": "Ghosttrace"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ghosttrace.trace",
+          "when": "editorLangId =~ /^(javascript|typescript|javascriptreact|typescriptreact)$/",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ghosttrace",
+      "properties": {
+        "ghosttrace.inlineValues": {
+          "type": "string",
+          "enum": [
+            "off",
+            "currentLine"
+          ],
+          "default": "off",
+          "enumDescriptions": [
+            "No values in the editor.",
+            "Show the variables used on the executing line, faded at the end of the line."
+          ],
+          "description": "Show variable values in the editor while tracing."
+        },
+        "ghosttrace.inlineValues.maxLength": {
+          "type": "number",
+          "default": 60,
+          "minimum": 20,
+          "maximum": 300,
+          "description": "Longest text shown for one inline value before it is cut with an ellipsis."
+        },
+        "ghosttrace.icon": {
+          "type": "string",
+          "enum": [
+            "full",
+            "gutterOnly",
+            "off"
+          ],
+          "default": "full",
+          "enumDescriptions": [
+            "Ghost in the panel and in the editor gutter.",
+            "Ghost only in the editor gutter.",
+            "No ghost anywhere."
+          ],
+          "description": "Where the ghost icon appears."
+        },
+        "ghosttrace.animations": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "off"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Animate, unless your OS asks for reduced motion.",
+            "Never animate."
+          ],
+          "description": "Transitions and ghost animations in the panel."
+        },
+        "ghosttrace.playback.speed": {
+          "type": "number",
+          "enum": [
+            0.5,
+            1,
+            2,
+            4
+          ],
+          "default": 1,
+          "description": "Speed the panel starts playing at (the speed buttons still work)."
+        },
+        "ghosttrace.codeLens": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a “👻 Trace” lens above every top-level function."
+        },
+        "ghosttrace.rerunOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Re-run the open trace with the same arguments whenever you save the traced file."
+        },
+        "ghosttrace.maxSteps": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 100,
+          "description": "Maximum number of recorded steps before the run is stopped."
+        },
+        "ghosttrace.maxLoopIterations": {
+          "type": "number",
+          "default": 100000,
+          "minimum": 100,
+          "description": "Maximum total loop iterations before the run is stopped (infinite-loop guard)."
+        },
+        "ghosttrace.timeoutMs": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 500,
+          "description": "Wall-clock timeout for a run, in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run typecheck && npm run build && vsce package",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "acorn": "^8.16.0",
+    "acorn-walk": "^8.3.5",
+    "astring": "^1.9.0",
+    "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  },
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/yogsky/ghosttrace#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yogsky/ghosttrace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yogsky/ghosttrace/issues"
+  },
+  "galleryBanner": {
+    "color": "#1f1b2e",
+    "theme": "dark"
+  }
+}
